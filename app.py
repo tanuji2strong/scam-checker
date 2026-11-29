@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
 from check import judge_llm
 
@@ -7,10 +7,10 @@ app = FastAPI()
 
 
 class CheckRequest(BaseModel):
-    message: str
+    model_config = ConfigDict(str_strip_whitespace=True)
+    message: str = Field(min_length=1, max_length=2000)
 
 
 @app.post("/check")
 def check_message(request: CheckRequest):
-    # Your part goes here
     return judge_llm(request.message)
