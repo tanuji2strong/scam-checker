@@ -105,8 +105,8 @@ def judge_llm(message):
         print("LLM model is broken, using keywords:", e)
         return judge_keywords(message)
 
-
-for i in range(len(TESTS)):
-    result = judge_llm(TESTS[i])
-    print(judge_keywords(TESTS[i]))
-    print(save_check(TESTS[i],result), result )
+if __name__=="__main__":
+    for i in range(len(TESTS)):
+        result = judge_llm(TESTS[i])
+        print(judge_keywords(TESTS[i]))
+        print(save_check(TESTS[i],result), result )

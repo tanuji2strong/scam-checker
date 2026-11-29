@@ -1,3 +1,5 @@
 aisuite[groq]
 python-dotenv
 mysql-connector-python
+fastapi[standard]
+pytest
