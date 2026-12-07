@@ -1,5 +1,5 @@
-aisuite[groq]
-python-dotenv
-mysql-connector-python
-fastapi[standard]
-pytest
+aisuite[groq]==0.2.0
+python-dotenv==1.2.4
+mysql-connector-python==26.10.0
+fastapi[standard]==0.165.0
+pytest==9.2.0
