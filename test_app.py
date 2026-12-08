@@ -11,7 +11,7 @@ def fake_judge(message):
     return {"risk": "low", "scam_type": "none", "red_flags": [], "judge": "llm"}
 
 
-def fake_save(message, result):
+def fake_save(result):
     return 42
 
 
@@ -113,3 +113,34 @@ def test_hosted_database_settings_are_used(monkeypatch):
     assert seen["ssl_ca"] == "/path/to/ca.crt"
     assert seen["ssl_verify_cert"] is True
     assert seen["ssl_verify_identity"] is True
+
+
+def test_message_text_is_not_stored(monkeypatch):
+    saved = []
+
+    class FakeCursor:
+        lastrowid = 7
+
+        def execute(self, sql, values):
+            saved.extend(values)
+
+    class FakeConnection:
+        def cursor(self):
+            return FakeCursor()
+
+        def commit(self):
+            pass
+
+        def close(self):
+            pass
+
+    def fake_connect():
+        return FakeConnection()
+
+    monkeypatch.setattr(db, "connect", fake_connect)
+    result = {"risk": "high", "scam_type": "prize", "red_flags": ["secret words"], "judge": "llm"}
+
+    new_id = db.save_check(result)
+
+    assert new_id == 7
+    assert saved == ["", "high", "prize", "[]", "llm"]

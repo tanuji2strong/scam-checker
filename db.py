@@ -1,6 +1,5 @@
 import os
 import mysql.connector
-import json
 from dotenv import load_dotenv
 
 
@@ -33,13 +32,14 @@ def count_checks_today():
         print("count failed:", e)
         return None
 
-def save_check(message,result):
+# The message and its flagged phrases are never stored, so save_check does not receive the message
+def save_check(result):
     try:
         conn = connect()
         cursor=conn.cursor()
 
         sql = "INSERT INTO checks (message, risk, scam_type, red_flags, judge) VALUES (%s, %s, %s, %s, %s)"
-        values = (message, result["risk"], result["scam_type"], json.dumps(result["red_flags"],ensure_ascii=False), result["judge"])
+        values = ("", result["risk"], result["scam_type"], "[]", result["judge"])
         cursor.execute(sql,values)
         conn.commit()
         new_id=cursor.lastrowid
@@ -50,4 +50,4 @@ def save_check(message,result):
         return None
 if __name__ == "__main__":
     fake = {"risk": "low", "scam_type": "none", "red_flags": [], "judge": "keyword"}
-    print(save_check("test message", fake))
+    print(save_check(fake))

@@ -109,4 +109,4 @@ if __name__=="__main__":
     for i in range(len(TESTS)):
         result = judge_llm(TESTS[i])
         print(judge_keywords(TESTS[i]))
-        print(save_check(TESTS[i],result), result )
+        print(save_check(result), result )

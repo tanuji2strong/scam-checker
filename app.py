@@ -30,6 +30,6 @@ def check_message(request: CheckRequest):
         raise HTTPException(status_code=429, detail="daily limit reached")
 
     result = judge_llm(request.message)
-    new_id = save_check(request.message, result)
+    new_id = save_check(result)
     result["id"] = new_id
     return result

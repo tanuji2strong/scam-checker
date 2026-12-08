@@ -4,6 +4,8 @@
 
 Paste a suspicious Chinese message and get a risk level, the scam type, and the phrases in the message that look like scam signs.
 
+**Live demo:** <https://scam-checker-qgzf.onrender.com> (free hosting: the first visit after a quiet period takes about a minute)
+
 Example, for `恭喜中獎！請點擊連結領獎`:
 
 ```json
@@ -14,10 +16,10 @@ Example, for `恭喜中獎！請點擊連結領獎`:
 
 1. The web page (`index.html`) sends the message to `POST /check`.
 2. The LLM judge (`check.py`) asks Qwen on Groq. If the call fails or the reply is not valid JSON, a keyword judge answers instead.
-3. The result is saved as one row in MySQL (`db.py`). If saving fails, the result is still returned, with `"id": null`.
+3. The risk level, scam type and judge are saved as one row (`db.py`). The message text and flagged phrases are not stored. If saving fails, the result is still returned, with `"id": null`.
 4. The page shows the result as a card colored by risk.
 
-Built with Python, FastAPI, MySQL, Docker Compose, pytest and GitHub Actions.
+Built with Python, FastAPI, MySQL, Docker Compose, pytest and GitHub Actions. The live demo runs on Render with a TiDB Cloud database.
 
 ## Run it with Docker
 
@@ -57,7 +59,7 @@ Nine hand-written messages are a small check, not a measure of accuracy.
 
 ## Current limits
 
-- There is no public demo yet. Setup steps for one are in [DEPLOY.md](DEPLOY.md).
+- Setup steps for the live demo are in [DEPLOY.md](DEPLOY.md).
 - The daily limit (`DAILY_LIMIT`, default 200) is shared by everyone, so one person can use it all. If the database is down, the limit is not enforced.
-- The full message text is stored in the database.
+- Messages are sent to Groq for analysis.
 - The LLM's reply must be valid JSON, but its values are not checked against the allowed list.
