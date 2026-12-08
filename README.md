@@ -57,7 +57,7 @@ Nine hand-written messages are a small check, not a measure of accuracy.
 
 ## Current limits
 
-- Runs locally only. There is no public demo yet.
-- No usage limit per user, so it should not be exposed publicly as it is.
+- There is no public demo yet. Setup steps for one are in [DEPLOY.md](DEPLOY.md).
+- The daily limit (`DAILY_LIMIT`, default 200) is shared by everyone, so one person can use it all. If the database is down, the limit is not enforced.
 - The full message text is stored in the database.
 - The LLM's reply must be valid JSON, but its values are not checked against the allowed list.

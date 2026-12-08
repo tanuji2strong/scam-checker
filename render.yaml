@@ -1,0 +1,26 @@
+# Tells Render how to run the app. Values marked sync: false are typed into Render, never committed.
+services:
+  - type: web
+    name: scam-checker
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: fastapi run app.py --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: scamchecker
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_SSL_CA
+        value: /etc/ssl/certs/ca-certificates.crt
+      - key: DAILY_LIMIT
+        value: "200"

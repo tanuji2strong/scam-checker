@@ -6,14 +6,36 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+def connect():
+    settings = {
+        "host": os.getenv("DB_HOST"),
+        "port": int(os.getenv("DB_PORT", "3306")),
+        "user": os.getenv("DB_USER"),
+        "password": os.getenv("DB_PASSWORD"),
+        "database": os.getenv("DB_NAME"),
+    }
+    # A hosted database needs an encrypted, verified connection; local MySQL does not set this
+    if os.getenv("DB_SSL_CA"):
+        settings["ssl_ca"] = os.getenv("DB_SSL_CA")
+        settings["ssl_verify_cert"] = True
+        settings["ssl_verify_identity"] = True
+    return mysql.connector.connect(**settings)
+
+def count_checks_today():
+    try:
+        conn = connect()
+        cursor = conn.cursor()
+        cursor.execute("SELECT COUNT(*) FROM checks WHERE checked_at >= CURDATE()")
+        count = cursor.fetchone()[0]
+        conn.close()
+        return count
+    except Exception as e:
+        print("count failed:", e)
+        return None
+
 def save_check(message,result):
     try:
-        conn = mysql.connector.connect(
-        host=os.getenv("DB_HOST"),
-        user=os.getenv("DB_USER"),
-        password=os.getenv("DB_PASSWORD"),
-        database=os.getenv("DB_NAME"),
-        )
+        conn = connect()
         cursor=conn.cursor()
 
         sql = "INSERT INTO checks (message, risk, scam_type, red_flags, judge) VALUES (%s, %s, %s, %s, %s)"
