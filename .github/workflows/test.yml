@@ -1,0 +1,22 @@
+# Run the tests on GitHub's computer after every push
+name: tests
+
+on: [push, pull_request]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      # Download this repo onto the fresh machine
+      - uses: actions/checkout@v7
+
+      # Same Python version as the Dockerfile
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # No API key or MySQL needed: the tests fake both
+      - run: python -m pytest -v
