@@ -73,6 +73,11 @@
       statusLine.textContent = "檢查中…";
       button.disabled = true;
 
+      // A sleeping server takes about a minute to wake, so explain a long wait
+      const slowTimer = setTimeout(function () {
+        statusLine.textContent = "伺服器正在喚醒中，可能需要約 1 分鐘，請稍候…";
+      }, 5000);
+
       try {
         const response = await fetch("/check", {
           method: "POST",
@@ -96,6 +101,7 @@
         statusLine.textContent = "無法完成檢查，請稍後再試。";
       }
 
+      clearTimeout(slowTimer);
       button.disabled = false;
     }
 
