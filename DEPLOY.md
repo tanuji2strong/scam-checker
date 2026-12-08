@@ -23,10 +23,10 @@ Type keys and passwords only into these two websites. Never commit them or paste
 
 ## 3. Check it works
 
-Open the Render URL and check one message. The card should show `判斷方式：llm` without `這次沒有儲存`.
+Open the Render URL and check one message. The card should show `判斷方式：AI 判斷` without `這次沒有儲存`.
 
 | You see | Look at |
 |---|---|
-| `判斷方式：keyword` | `GROQ_API_KEY`, then the Render logs |
+| `判斷方式：關鍵字備援` | `GROQ_API_KEY`, then the Render logs |
 | `這次沒有儲存` | `DB_*` values, then the Render logs |
 | First visit takes about a minute | Normal: the free service sleeps after 15 idle minutes |

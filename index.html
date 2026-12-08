@@ -24,7 +24,7 @@
   <div id="card" hidden>
     <h2 id="risk"></h2>
     <p id="scam-type"></p>
-    <p>可疑字句：</p>
+    <p id="red-flags-label">可疑字句：</p>
     <ul id="red-flags"></ul>
     <p id="details"></p>
   </div>
@@ -42,6 +42,8 @@
       none: "無"
     };
 
+    const JUDGE_TEXT = { llm: "AI 判斷", keyword: "關鍵字備援" };
+
     const messageBox = document.getElementById("message");
     const button = document.getElementById("check-button");
     const statusLine = document.getElementById("status");
@@ -52,6 +54,14 @@
       document.getElementById("risk").textContent = RISK_TEXT[result.risk];
       document.getElementById("scam-type").textContent = "類型：" + TYPE_TEXT[result.scam_type];
 
+      // No flagged phrases: hide the label so it does not sit above an empty list
+      const label = document.getElementById("red-flags-label");
+      if (result.red_flags.length === 0) {
+        label.hidden = true;
+      } else {
+        label.hidden = false;
+      }
+
       const list = document.getElementById("red-flags");
       list.textContent = "";
       for (const flag of result.red_flags) {
@@ -60,7 +70,7 @@
         list.appendChild(item);
       }
 
-      let details = "判斷方式：" + result.judge;
+      let details = "判斷方式：" + JUDGE_TEXT[result.judge];
       if (result.id === null) {
         details = details + "（這次沒有儲存）";
       }

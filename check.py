@@ -87,6 +87,21 @@ def judge_keywords(message):
 
     return {"judge":"keyword","risk":risk,"scam_type":best_type, "red_flags": red_flags}
 
+def check_answer(result):
+    # Raise an error if the LLM's reply has anything outside the allowed values
+    if not isinstance(result, dict):
+        raise ValueError("reply is not a JSON object")
+    if result.get("risk") not in ["low", "medium", "high"]:
+        raise ValueError("risk is not allowed")
+    scam_type = result.get("scam_type")
+    if scam_type != "none" and scam_type not in list(KEYWORDS):
+        raise ValueError("scam_type is not allowed")
+    if not isinstance(result.get("red_flags"), list):
+        raise ValueError("red_flags is not a list")
+    for flag in result["red_flags"]:
+        if not isinstance(flag, str):
+            raise ValueError("red_flags has an item that is not text")
+
 def judge_llm(message):
     try:
         response = client.chat.completions.create(
@@ -99,6 +114,7 @@ def judge_llm(message):
         ],
         )
         result = json.loads(response.choices[0].message.content)
+        check_answer(result)
         result["judge"] = "llm"
         return result
     except Exception as e:

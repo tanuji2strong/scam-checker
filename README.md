@@ -1,10 +1,14 @@
 # 防詐小幫手 (scam-checker)
 
+Built as a final project for a generative AI course at National Chi Nan University (NCNU), using the most common scam types reported to Taiwan's 165 anti-fraud hotline.
+
 ![tests](https://github.com/tanuji2strong/scam-checker/actions/workflows/test.yml/badge.svg)
 
-Paste a suspicious Chinese message and get a risk level, the scam type, and the phrases in the message that look like scam signs.
+Paste a suspicious Traditional Chinese message and get a risk level, the scam type, and the phrases in the message that look like scam signs.
 
 **Live demo:** <https://scam-checker-qgzf.onrender.com> (free hosting: the first visit after a quiet period takes about a minute)
+
+![Result card for a fake-police message](screenshots/screenshot.png)
 
 Example, for `恭喜中獎！請點擊連結領獎`:
 
@@ -15,7 +19,7 @@ Example, for `恭喜中獎！請點擊連結領獎`:
 ## How one check works
 
 1. The web page (`index.html`) sends the message to `POST /check`.
-2. The LLM judge (`check.py`) asks Qwen on Groq. If the call fails or the reply is not valid JSON, a keyword judge answers instead.
+2. The LLM judge (`check.py`) asks Qwen on Groq. If the call fails, the reply is not valid JSON, or it contains a value that is not allowed, a keyword judge answers instead.
 3. The risk level, scam type and judge are saved as one row (`db.py`). The message text and flagged phrases are not stored. If saving fails, the result is still returned, with `"id": null`.
 4. The page shows the result as a card colored by risk.
 
@@ -28,7 +32,7 @@ You need Docker and a [Groq API key](https://console.groq.com/keys).
 ```bash
 git clone https://github.com/tanuji2strong/scam-checker.git
 cd scam-checker
-cp .env.example .env          # then edit .env
+cp .env.example .env          # then fill in GROQ_API_KEY and DB_PASSWORD
 docker compose up --build
 ```
 
@@ -39,6 +43,10 @@ To see counts by risk level, scam type and judge:
 ```bash
 docker compose exec -T db sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' < stats.sql
 ```
+
+## Deploying
+
+The steps for Render and TiDB Cloud are in [DEPLOY.md](DEPLOY.md).
 
 ## Tests
 
@@ -59,7 +67,5 @@ Nine hand-written messages are a small check, not a measure of accuracy.
 
 ## Current limits
 
-- Setup steps for the live demo are in [DEPLOY.md](DEPLOY.md).
 - The daily limit (`DAILY_LIMIT`, default 200) is shared by everyone, so one person can use it all. If the database is down, the limit is not enforced.
 - Messages are sent to Groq for analysis.
-- The LLM's reply must be valid JSON, but its values are not checked against the allowed list.

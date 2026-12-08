@@ -1,3 +1,6 @@
+import json
+from types import SimpleNamespace
+
 from fastapi.testclient import TestClient
 
 import app
@@ -144,3 +147,43 @@ def test_message_text_is_not_stored(monkeypatch):
 
     assert new_id == 7
     assert saved == ["", "high", "prize", "[]", "llm"]
+
+
+def fake_groq_reply(monkeypatch, reply):
+    def fake_create(*args, **kwargs):
+        message = SimpleNamespace(content=json.dumps(reply))
+        return SimpleNamespace(choices=[SimpleNamespace(message=message)])
+
+    monkeypatch.setattr(check.client.chat.completions, "create", fake_create)
+
+
+def test_allowed_llm_reply_is_used(monkeypatch):
+    fake_groq_reply(monkeypatch, {"risk": "high", "scam_type": "prize", "red_flags": ["中獎"]})
+
+    result = check.judge_llm("恭喜中獎")
+
+    assert result["judge"] == "llm"
+
+
+def test_bad_risk_falls_back_to_keywords(monkeypatch):
+    fake_groq_reply(monkeypatch, {"risk": "very high", "scam_type": "prize", "red_flags": []})
+
+    result = check.judge_llm("恭喜中獎")
+
+    assert result["judge"] == "keyword"
+
+
+def test_unknown_scam_type_falls_back_to_keywords(monkeypatch):
+    fake_groq_reply(monkeypatch, {"risk": "high", "scam_type": "lottery", "red_flags": []})
+
+    result = check.judge_llm("恭喜中獎")
+
+    assert result["judge"] == "keyword"
+
+
+def test_red_flags_not_text_falls_back_to_keywords(monkeypatch):
+    fake_groq_reply(monkeypatch, {"risk": "high", "scam_type": "prize", "red_flags": [1]})
+
+    result = check.judge_llm("恭喜中獎")
+
+    assert result["judge"] == "keyword"
