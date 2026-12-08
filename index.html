@@ -63,8 +63,6 @@
       let details = "判斷方式：" + result.judge;
       if (result.id === null) {
         details = details + "（這次沒有儲存）";
-      } else {
-        details = details + "（紀錄編號 " + result.id + "）";
       }
       document.getElementById("details").textContent = details;
       card.hidden = false;

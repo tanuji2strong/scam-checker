@@ -23,7 +23,7 @@ Type keys and passwords only into these two websites. Never commit them or paste
 
 ## 3. Check it works
 
-Open the Render URL and check one message. The card should show `判斷方式：llm` and a record number.
+Open the Render URL and check one message. The card should show `判斷方式：llm` without `這次沒有儲存`.
 
 | You see | Look at |
 |---|---|
