@@ -6,6 +6,7 @@ import json
 #老師帶你投資飆股，保證獲利，快加LINE群組
 
 client = ai.Client()
+last_raw_red_flags = []
 
 
 
@@ -115,6 +116,13 @@ def judge_llm(message):
         )
         result = json.loads(response.choices[0].message.content)
         check_answer(result)
+        global last_raw_red_flags
+        last_raw_red_flags = list(result["red_flags"])
+        result["red_flags"] = [
+            flag
+            for flag in result["red_flags"]
+            if isinstance(flag, str) and flag in message
+        ]
         result["judge"] = "llm"
         return result
     except Exception as e:

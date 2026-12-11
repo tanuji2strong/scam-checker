@@ -187,3 +187,15 @@ def test_red_flags_not_text_falls_back_to_keywords(monkeypatch):
     result = check.judge_llm("恭喜中獎")
 
     assert result["judge"] == "keyword"
+
+
+def test_fabricated_red_flag_is_removed(monkeypatch):
+    fake_groq_reply(monkeypatch, {
+        "risk": "high",
+        "scam_type": "prize",
+        "red_flags": ["中獎", "不存在於原訊息的片語"],
+    })
+
+    result = check.judge_llm("恭喜中獎")
+
+    assert result["red_flags"] == ["中獎"]
