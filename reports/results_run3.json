@@ -1,0 +1,109 @@
+[
+  {
+    "message": "老師帶你投資飆股，保證獲利，快加LINE群組",
+    "result": {
+      "risk": "high",
+      "scam_type": "fake_investment",
+      "red_flags": [
+        "老師帶你投資飆股",
+        "保證獲利",
+        "快加LINE群組"
+      ],
+      "judge": "llm"
+    }
+  },
+  {
+    "message": "您的訂單重複扣款，請至ATM操作解除分期，有問題請洽客服",
+    "result": {
+      "risk": "high",
+      "scam_type": "fake_shopping",
+      "red_flags": [
+        "訂單重複扣款",
+        "至ATM操作解除分期"
+      ],
+      "judge": "llm"
+    }
+  },
+  {
+    "message": "恭喜中獎！請點擊連結領獎",
+    "result": {
+      "risk": "high",
+      "scam_type": "prize",
+      "red_flags": [
+        "恭喜中獎",
+        "請點擊連結領獎"
+      ],
+      "judge": "llm"
+    }
+  },
+  {
+    "message": "這裡是地檢署，你涉嫌洗錢，帳戶被凍結，偵查不公開不能告訴家人",
+    "result": {
+      "risk": "high",
+      "scam_type": "fake_police",
+      "red_flags": [
+        "地檢署",
+        "涉嫌洗錢",
+        "帳戶被凍結",
+        "偵查不公開",
+        "不能告訴家人"
+      ],
+      "judge": "llm"
+    }
+  },
+  {
+    "message": "寶貝我在海關被扣了包裹，急需保證金",
+    "result": {
+      "risk": "high",
+      "scam_type": "fake_romance",
+      "red_flags": [
+        "寶貝",
+        "海關被扣了包裹",
+        "急需保證金"
+      ],
+      "judge": "llm"
+    }
+  },
+  {
+    "message": "你的帳號異常，請立即驗證",
+    "result": {
+      "risk": "high",
+      "scam_type": "phishing",
+      "red_flags": [
+        "帳號異常",
+        "立即驗證"
+      ],
+      "judge": "llm"
+    }
+  },
+  {
+    "message": "明天一起吃午餐嗎？",
+    "result": {
+      "risk": "low",
+      "scam_type": "none",
+      "red_flags": [],
+      "judge": "llm"
+    }
+  },
+  {
+    "message": "我爸最近在研究投資ETF",
+    "result": {
+      "risk": "low",
+      "scam_type": "none",
+      "red_flags": [],
+      "judge": "llm"
+    }
+  },
+  {
+    "message": "恭喜！您的帳號異常，請洽客服",
+    "result": {
+      "risk": "medium",
+      "scam_type": "phishing",
+      "red_flags": [
+        "帳號異常",
+        "請洽客服"
+      ],
+      "judge": "llm"
+    }
+  }
+]

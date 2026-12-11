@@ -1,0 +1,46 @@
+DEMO INPUTS FOR THE VIDEO
+============================================================
+The 1-minute video uses only [1] and [2]. [3] and [4] are for the older 3-minute plan.
+How to use: copy ONLY the line between the two dashed lines.
+No label, no quotes, no spaces before or after.
+
+Site: https://scam-checker-qgzf.onrender.com/
+Open it 1-2 minutes BEFORE recording so the free server is awake
+(two cold starts measured on 2026-12-11 took 22.8 s and 27.6 s).
+
+============================================================
+[1] MAIN DEMO (high risk)  |  video 0:15 paste, 1:05 show result  |  report screenshot S1
+------------------------------------------------------------
+恭喜中獎！請點擊連結領獎
+------------------------------------------------------------
+Expected card: 高風險 (high), type prize, flagged phrases: 恭喜中獎、請點擊連結領獎
+
+============================================================
+[2] OPTIONAL: normal message (low risk)  |  report screenshot S2
+------------------------------------------------------------
+明天一起吃午餐嗎？
+------------------------------------------------------------
+Expected card: 低風險 (low), type none, flagged phrases: (none)
+
+============================================================
+[3] OPTIONAL: middle level (medium risk), shows the 3-level card
+------------------------------------------------------------
+恭喜！您的帳號異常，請洽客服
+------------------------------------------------------------
+Expected card: 中風險 (medium), type phishing, flagged phrases: 帳號異常、請洽客服
+
+============================================================
+[4] FAILURE CASE  |  video 1:55  |  a normal message the system rates medium
+------------------------------------------------------------
+中獎名單公布在官方網站，請直接到銀行櫃檯領取
+------------------------------------------------------------
+Expected card: 中風險 (medium), type prize, flagged phrases: 中獎名單、請直接到銀行櫃檯領取
+
+============================================================
+Notes
+- Expected results come from my 32-case evaluation run (reports/evaluation_report.json).
+  Case [1] gave the same answer in all 3 runs. The live model could still differ slightly;
+  if it does, say so on camera instead of retrying until it matches.
+- The page shows the card colour (green / orange / red), the risk level, the 可疑字句 list
+  and a 判斷方式 line (which judge produced the answer: AI or keyword fallback).
+- Every submit counts toward the shared daily limit of 200. Rehearsals count too.

@@ -1,0 +1,4 @@
+- Pattern gsk_: matched in transcript working copies and replaced with [REDACTED]
+- Pattern sk-: matched in transcript working copies and replaced with [REDACTED]
+- Pattern api_key/api-key/api_key variants: matched in transcript working copies and replaced with [REDACTED]
+- Pattern Bearer: matched in transcript working copies and replaced with [REDACTED]

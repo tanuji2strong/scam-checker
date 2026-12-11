@@ -1,0 +1,15 @@
+name: Keep Render scam-checker warm
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  keep-warm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request deployed homepage
+        run: curl --fail --silent --show-error --location https://scam-checker-qgzf.onrender.com/
+
+# ACTIVE ONLY DEC 15–21

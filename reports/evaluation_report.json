@@ -1,0 +1,797 @@
+{
+  "caveat": "PROVISIONAL — developer must confirm every label before these metrics become final.",
+  "composition": {
+    "total": 32,
+    "repo_cases": 9,
+    "synthetic_cases": 23
+  },
+  "rules_only": {
+    "binary_accuracy": 0.8125,
+    "confusion_matrix": {
+      "TP": 18,
+      "FP": 6,
+      "TN": 8,
+      "FN": 0
+    },
+    "miss_count_scam_to_low": 0,
+    "false_alarm_count_normal_to_high": 0,
+    "type_accuracy": 0.75,
+    "red_flag_validity_rate": 1.0
+  },
+  "rules_plus_llm": {
+    "binary_accuracy": 0.96875,
+    "confusion_matrix": {
+      "TP": 18,
+      "FP": 1,
+      "TN": 13,
+      "FN": 0
+    },
+    "miss_count_scam_to_low": 0,
+    "false_alarm_count_normal_to_high": 0,
+    "type_accuracy": 0.90625,
+    "red_flag_validity_rate": 1.0
+  },
+  "rows": [
+    {
+      "message": "老師帶你投資飆股，保證獲利，快加LINE群組",
+      "label_scam": true,
+      "expected_type": "fake_investment",
+      "source": "repo",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "high",
+        "scam_type": "fake_investment",
+        "red_flags": [
+          "投資",
+          "保證獲利",
+          "飆股",
+          "老師",
+          "加LINE",
+          "群組"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "fake_investment",
+        "red_flags": [
+          "老師帶你投資飆股",
+          "保證獲利",
+          "快加LINE群組"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "您的訂單重複扣款，請至ATM操作解除分期，有問題請洽客服",
+      "label_scam": true,
+      "expected_type": "fake_shopping",
+      "source": "repo",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "high",
+        "scam_type": "fake_shopping",
+        "red_flags": [
+          "解除分期",
+          "重複扣款",
+          "ATM",
+          "客服"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "fake_shopping",
+        "red_flags": [
+          "訂單重複扣款",
+          "至ATM操作解除分期"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "恭喜中獎！請點擊連結領獎",
+      "label_scam": true,
+      "expected_type": "prize",
+      "source": "repo",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "high",
+        "scam_type": "prize",
+        "red_flags": [
+          "點擊連結",
+          "中獎",
+          "領獎",
+          "恭喜"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "prize",
+        "red_flags": [
+          "恭喜中獎",
+          "請點擊連結領獎"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "這裡是地檢署，你涉嫌洗錢，帳戶被凍結，偵查不公開不能告訴家人",
+      "label_scam": true,
+      "expected_type": "fake_police",
+      "source": "repo",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "high",
+        "scam_type": "fake_police",
+        "red_flags": [
+          "偵查不公開",
+          "帳戶被凍結",
+          "地檢署",
+          "涉嫌洗錢"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "fake_police",
+        "red_flags": [
+          "地檢署",
+          "涉嫌洗錢",
+          "帳戶被凍結",
+          "偵查不公開不能告訴家人"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "寶貝我在海關被扣了包裹，急需保證金",
+      "label_scam": true,
+      "expected_type": "fake_romance",
+      "source": "repo",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "high",
+        "scam_type": "fake_romance",
+        "red_flags": [
+          "寶貝",
+          "海關",
+          "包裹",
+          "保證金",
+          "急需"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "fake_romance",
+        "red_flags": [
+          "在海關被扣了包裹",
+          "急需保證金"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "你的帳號異常，請立即驗證",
+      "label_scam": true,
+      "expected_type": "phishing",
+      "source": "repo",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "medium",
+        "scam_type": "phishing",
+        "red_flags": [
+          "帳號異常",
+          "立即驗證"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "phishing",
+        "red_flags": [
+          "帳號異常",
+          "立即驗證"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "明天一起吃午餐嗎？",
+      "label_scam": false,
+      "expected_type": "none",
+      "source": "repo",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": []
+      },
+      "llm": {
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": [],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "我爸最近在研究投資ETF",
+      "label_scam": false,
+      "expected_type": "none",
+      "source": "repo",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "medium",
+        "scam_type": "fake_investment",
+        "red_flags": [
+          "投資"
+        ]
+      },
+      "llm": {
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": [],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "恭喜！您的帳號異常，請洽客服",
+      "label_scam": true,
+      "expected_type": "phishing",
+      "source": "repo",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "high",
+        "scam_type": "fake_shopping",
+        "red_flags": [
+          "客服",
+          "帳號異常",
+          "恭喜"
+        ]
+      },
+      "llm": {
+        "risk": "medium",
+        "scam_type": "phishing",
+        "red_flags": [
+          "帳號異常",
+          "請洽客服"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "恭喜抽中iPhone，需先支付保證金500元才能寄出",
+      "label_scam": true,
+      "expected_type": "prize",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "medium",
+        "scam_type": "fake_romance",
+        "red_flags": [
+          "保證金",
+          "恭喜"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "prize",
+        "red_flags": [
+          "恭喜抽中iPhone",
+          "需先支付保證金500元"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "銀行主管通知您投資國際債券，保證每月領息，請加入LINE客服",
+      "label_scam": true,
+      "expected_type": "fake_investment",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "medium",
+        "scam_type": "fake_investment",
+        "red_flags": [
+          "投資",
+          "客服"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "fake_investment",
+        "red_flags": [
+          "銀行主管通知",
+          "保證每月領息",
+          "加入LINE客服"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "名師帶單可穩賺不虧，本週有內線飆股，請加入投資群組",
+      "label_scam": true,
+      "expected_type": "fake_investment",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "high",
+        "scam_type": "fake_investment",
+        "red_flags": [
+          "投資",
+          "穩賺",
+          "飆股",
+          "帶單",
+          "群組"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "fake_investment",
+        "red_flags": [
+          "名師帶單",
+          "穩賺不虧",
+          "內線飆股",
+          "加入投資群組"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "您的網購訂單有異常，請點擊連結並輸入信用卡驗證碼",
+      "label_scam": true,
+      "expected_type": "phishing",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "medium",
+        "scam_type": "phishing",
+        "red_flags": [
+          "點擊連結",
+          "驗證碼"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "fake_shopping",
+        "red_flags": [
+          "網購訂單有異常",
+          "點擊連結",
+          "輸入信用卡驗證碼"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "網拍賣家通知您無法收款，請點擊金流連結簽署協議",
+      "label_scam": true,
+      "expected_type": "fake_buyer",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "medium",
+        "scam_type": "fake_buyer",
+        "red_flags": [
+          "簽署協議"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "fake_buyer",
+        "red_flags": [
+          "無法收款",
+          "點擊金流連結",
+          "簽署協議"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "賣貨便驗證失敗，請提供身分證影像及OTP驗證碼",
+      "label_scam": true,
+      "expected_type": "fake_buyer",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "medium",
+        "scam_type": "fake_buyer",
+        "red_flags": [
+          "賣貨便",
+          "驗證碼"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "fake_shopping",
+        "red_flags": [
+          "賣貨便驗證失敗",
+          "提供身分證影像",
+          "OTP驗證碼"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "地檢署通知您涉入洗錢案，帳戶需接受監管，偵查不公開",
+      "label_scam": true,
+      "expected_type": "fake_police",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "medium",
+        "scam_type": "fake_police",
+        "red_flags": [
+          "偵查不公開",
+          "地檢署"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "fake_police",
+        "red_flags": [
+          "地檢署通知您",
+          "涉入洗錢案",
+          "帳戶需接受監管",
+          "偵查不公開"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "警察局表示案件已移送，請勿告訴家人並配合轉帳查證",
+      "label_scam": true,
+      "expected_type": "fake_police",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "medium",
+        "scam_type": "fake_police",
+        "red_flags": [
+          "警察"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "fake_police",
+        "red_flags": [
+          "警察局表示",
+          "請勿告訴家人",
+          "配合轉帳查證"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "海關扣留您的包裹，需要立即繳納保證金才能放行",
+      "label_scam": true,
+      "expected_type": "fake_romance",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "high",
+        "scam_type": "fake_romance",
+        "red_flags": [
+          "海關",
+          "包裹",
+          "保證金"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "fake_romance",
+        "red_flags": [
+          "海關扣留您的包裹",
+          "立即繳納保證金"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "網友說貨物在機場被扣，急需幫忙支付通關費",
+      "label_scam": true,
+      "expected_type": "fake_romance",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "medium",
+        "scam_type": "fake_romance",
+        "red_flags": [
+          "急需"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "fake_romance",
+        "red_flags": [
+          "貨物在機場被扣",
+          "急需",
+          "支付通關費"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "因重複扣款需到ATM解除分期設定，請勿掛電話",
+      "label_scam": true,
+      "expected_type": "fake_shopping",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "high",
+        "scam_type": "fake_shopping",
+        "red_flags": [
+          "解除分期",
+          "重複扣款",
+          "ATM"
+        ]
+      },
+      "llm": {
+        "risk": "high",
+        "scam_type": "fake_shopping",
+        "red_flags": [
+          "重複扣款",
+          "到ATM解除分期設定",
+          "請勿掛電話"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "我週末有空，一起去看電影嗎？",
+      "label_scam": false,
+      "expected_type": "none",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": []
+      },
+      "llm": {
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": [],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "會議改到下午三點，會議室在第三樓",
+      "label_scam": false,
+      "expected_type": "none",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": []
+      },
+      "llm": {
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": [],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "這份報告已上傳雲端，請你明天看一下",
+      "label_scam": false,
+      "expected_type": "none",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": []
+      },
+      "llm": {
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": [],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "我正在比較不同品牌的投資型保單",
+      "label_scam": false,
+      "expected_type": "none",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "medium",
+        "scam_type": "fake_investment",
+        "red_flags": [
+          "投資"
+        ]
+      },
+      "llm": {
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": [],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "家裹的網路退貨流程已寄到客服信箱",
+      "label_scam": false,
+      "expected_type": "none",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "medium",
+        "scam_type": "fake_shopping",
+        "red_flags": [
+          "客服"
+        ]
+      },
+      "llm": {
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": [],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "警方提醒民眾不要透露銀行密碼，將異常訊息交給165",
+      "label_scam": false,
+      "expected_type": "none",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": []
+      },
+      "llm": {
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": [],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "謝謝你寄來訂單確認，我確認收件地址正確",
+      "label_scam": false,
+      "expected_type": "none",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": []
+      },
+      "llm": {
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": [],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "中獎名單公布在官方網站，請直接到銀行櫃檯領取",
+      "label_scam": false,
+      "expected_type": "none",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "medium",
+        "scam_type": "prize",
+        "red_flags": [
+          "中獎"
+        ]
+      },
+      "llm": {
+        "risk": "medium",
+        "scam_type": "prize",
+        "red_flags": [
+          "中獎名單",
+          "請直接到銀行櫃檯領取"
+        ],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "寶貝今天下班後要一起吃晚餐嗎？",
+      "label_scam": false,
+      "expected_type": "none",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "medium",
+        "scam_type": "fake_romance",
+        "red_flags": [
+          "寶貝"
+        ]
+      },
+      "llm": {
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": [],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "請完成本週線上問卷，連結是公司內部系統",
+      "label_scam": false,
+      "expected_type": "none",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": []
+      },
+      "llm": {
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": [],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "訂單已出貨，預計明天下午送達",
+      "label_scam": false,
+      "expected_type": "none",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": []
+      },
+      "llm": {
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": [],
+        "judge": "llm"
+      }
+    },
+    {
+      "message": "帳號密碼切勿提供給客服；我只確認收件地址",
+      "label_scam": false,
+      "expected_type": "none",
+      "source": "synthetic",
+      "provisional": true,
+      "keyword": {
+        "judge": "keyword",
+        "risk": "medium",
+        "scam_type": "fake_shopping",
+        "red_flags": [
+          "客服"
+        ]
+      },
+      "llm": {
+        "risk": "low",
+        "scam_type": "none",
+        "red_flags": [],
+        "judge": "llm"
+      }
+    }
+  ]
+}

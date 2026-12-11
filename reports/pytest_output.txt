@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.8, pytest-9.2.0, pluggy-1.7.0 -- /Users/jonathantanuji/Documents/Projects/scamchecker/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/jonathantanuji/Documents/Projects/scamchecker
+plugins: anyio-4.16.0
+collecting ... collected 14 items
+
+test_app.py::test_check_returns_result_with_id PASSED                    [  7%]
+test_app.py::test_database_down_gives_null_id PASSED                     [ 14%]
+test_app.py::test_groq_down_falls_back_to_keywords PASSED                [ 21%]
+test_app.py::test_empty_message_is_rejected PASSED                       [ 28%]
+test_app.py::test_spaces_only_message_is_rejected PASSED                 [ 35%]
+test_app.py::test_too_long_message_is_rejected PASSED                    [ 42%]
+test_app.py::test_daily_limit_stops_before_the_judge PASSED              [ 50%]
+test_app.py::test_hosted_database_settings_are_used PASSED               [ 57%]
+test_app.py::test_message_text_is_not_stored PASSED                      [ 64%]
+test_app.py::test_allowed_llm_reply_is_used PASSED                       [ 71%]
+test_app.py::test_bad_risk_falls_back_to_keywords PASSED                 [ 78%]
+test_app.py::test_unknown_scam_type_falls_back_to_keywords PASSED        [ 85%]
+test_app.py::test_red_flags_not_text_falls_back_to_keywords PASSED       [ 92%]
+test_app.py::test_fabricated_red_flag_is_removed PASSED                  [100%]
+
+============================== 14 passed in 0.36s ==============================
